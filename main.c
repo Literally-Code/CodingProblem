@@ -3,6 +3,15 @@
 
 void r_print_invert_int(int n, int n_digits)
 {
+	if (n == 0)
+	{
+		for (int i = 0; i < n_digits; i++)
+		{
+			printf("%d", 0);
+		}
+		return;
+	}
+
 	if (n_digits == 1)
 	{
 		printf("%d", n);
@@ -11,14 +20,7 @@ void r_print_invert_int(int n, int n_digits)
 
 	if (n_digits == 2)
 	{
-		if (n == 0)
-		{
-			printf("00");
-		}
-		else
-		{
-			printf("%d%d", n % 10, n / 10);
-		}
+		printf("%d%d", n % 10, n / 10);
 		return;
 	}
 
@@ -29,5 +31,6 @@ void r_print_invert_int(int n, int n_digits)
 
 int main()
 {
-	r_print_invert_int(1234000, 4);
+	r_print_invert_int(12300200, 8);
+	putchar('\n');
 }
